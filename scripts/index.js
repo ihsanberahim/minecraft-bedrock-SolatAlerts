@@ -24,7 +24,12 @@ function broadcastStartAlert(prayerName) {
 
     for (const player of world.getAllPlayers()) {
         player.sendMessage(chatMsg);
-        player.onScreenDisplay.setTitle(title, { subtitle: subtitle });
+        player.onScreenDisplay.setTitle(title, { 
+            subtitle: subtitle,
+            fadeInDuration: 10,
+            stayDuration: 70,
+            fadeOutDuration: 20
+        });
         player.playSound('random.levelup', { volume: 0.5, pitch: 1.0 });
     }
 }
